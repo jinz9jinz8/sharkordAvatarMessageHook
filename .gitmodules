@@ -1,0 +1,5 @@
+[submodule "sharkord-sdk"]
+	path = sharkord-sdk
+	url = https://github.com/Sharkord/sharkord.git
+	branch = development
+	shallow = true

@@ -1,0 +1,8 @@
+[test]
+pathIgnorePatterns = ["sharkord-sdk/**"]
+
+[fmt]
+ignorePatterns = ["sharkord-sdk/"]
+
+[lint]
+ignorePatterns = ["sharkord-sdk/"]
