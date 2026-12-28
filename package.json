@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun build src/index.ts --target=bun --outfile=dist/avatar-message-hook/server/index.js && cp manifest.json LICENSE dist/avatar-message-hook/ && cp node_modules/entities/LICENSE dist/avatar-message-hook/LICENSE.entities",
-    "package": "bun run build && tar --numeric-owner --owner=0 --group=0 -czf dist/avatar-message-hook.tar.gz -C dist avatar-message-hook/manifest.json avatar-message-hook/server/index.js avatar-message-hook/LICENSE avatar-message-hook/LICENSE.entities",
+    "build": "bun build src/index.ts --target=bun --outfile=dist/avatar-message-hook/server/index.js && mkdir -p dist/avatar-message-hook/client && cp src/client.js dist/avatar-message-hook/client/index.js && cp manifest.json LICENSE dist/avatar-message-hook/ && cp node_modules/entities/LICENSE dist/avatar-message-hook/LICENSE.entities",
+    "package": "bun run build && tar --numeric-owner --owner=0 --group=0 -czf dist/avatar-message-hook-v$(bun -p 'require(\"./manifest.json\").version').tar.gz -C dist avatar-message-hook/manifest.json avatar-message-hook/server/index.js avatar-message-hook/client/index.js avatar-message-hook/LICENSE avatar-message-hook/LICENSE.entities",
     "setup:sdk": "git submodule update --init -- sharkord-sdk && cd sharkord-sdk && bun install --frozen-lockfile --ignore-scripts --filter @sharkord/plugin-sdk --filter @sharkord/server",
     "check": "bun check"
   },

@@ -2,7 +2,7 @@
   "id": "avatar-message-hook",
   "name": "Avatar Message Hook",
   "author": "Avatar Message Hook contributors",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Receive authenticated messages and attachments with an optional author and avatar.",
   "sdkVersion": 3
 }

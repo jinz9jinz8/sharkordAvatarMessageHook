@@ -17,12 +17,14 @@ Use a Sharkord server and clients that support per-message display names and ava
 
 ## Installation
 
-1. Upload `avatar-message-hook.tar.gz` through the server admin panel and enable the plugin. To build the archive from source, see [Development](#development).
-2. Set **Webhook token** to a dedicated random value, for example the output of `openssl rand -hex 32`. Store it in your bot's secret manager.
+1. Upload `avatar-message-hook-v<version>.tar.gz` through the server admin panel and enable the plugin. To build the archive from source, see [Development](#development).
+2. Open **Token Generator**, click **Generate Token**, then **Copy** before leaving the tab. Store the token in your bot's secret manager. Paste it into **Settings → Webhook token** and save. Saving invalidates the previous token. You can also generate a token with `openssl rand -hex 32`.
 3. Select **Allowed channels**, **Allowed categories**, or both. Each accepts multiple selections.
 4. Serve both routes over HTTPS. If you use a reverse proxy, forward the path and `Authorization` header. Enable Sharkord's media proxy to keep viewers from contacting external avatar hosts directly.
 
 A text channel is allowed if you select it **or** it belongs to a selected category. A match on both rules sends one message. An explicit grant follows a channel when it moves. A category grant covers **all text channels in that category, including private ones**. New channels and moves take effect immediately. Reload the plugin to refresh the category picker.
+
+The **Token Generator** admin tab uses the browser’s Web Crypto API to generate 32 random bytes as 64 hexadecimal characters. It neither reads nor updates the saved token. If clipboard access is unavailable, copy the selected text manually.
 
 Both routes require a token and at least one configured destination. Direct messages and voice channels are always excluded.
 
@@ -117,7 +119,7 @@ bun install --frozen-lockfile
 bun run package
 ```
 
-The archive is written to `dist/avatar-message-hook.tar.gz`. The build bundles the HTML entity decoder. Installing the plugin requires no additional packages.
+The build reads the version from `manifest.json` and writes the archive to `dist/avatar-message-hook-v<version>.tar.gz`. The build bundles the HTML entity decoder. Installing the plugin requires no additional packages.
 
 The build and `bun test` work without the SDK submodule. Tests use a loopback HTTP server and a mock SDK.
 
