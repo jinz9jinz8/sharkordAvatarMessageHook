@@ -1,6 +1,7 @@
 {
   "id": "avatar-message-hook",
   "name": "Avatar Message Hook",
+  "logo": "https://raw.githubusercontent.com/jinz9jinz8/sharkordAvatarMessageHook/main/icon.png",
   "author": "Avatar Message Hook contributors",
   "version": "0.7.1",
   "description": "Receive authenticated messages and attachments with an optional author and avatar.",
